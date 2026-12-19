@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pedidos de Clientas 18 dezembro 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFEAF3;--bg2:#E6DEEC;--card:#fff;--ink:#2B2530;--muted:#786C84;--plum:#6E3B5C;--plum-d:#54294A;--teal:#3E7C7B;--teal-bg:#E6F1EF;--line:#E4DCEA;--stripe:#F8F5FA;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Karla',sans-serif;padding:32px 16px 80px}
+.wrap{max-width:880px;margin:0 auto}
+header{text-align:center;margin-bottom:30px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--plum);font-weight:700}
+h1{font-family:'Fraunces',serif;font-weight:600;font-style:italic;font-size:34px;margin:6px 0 4px;color:var(--plum-d)}
+header p{color:var(--muted);margin:0;font-size:14px}
+.tg,.sort{display:flex;justify-content:center;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.tb{border:1.5px solid var(--plum);background:#fff;color:var(--plum);font:700 13.5px 'Karla',sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer}
+.tb.active{background:var(--plum);color:#fff}
+h2.t{font-family:'Fraunces',serif;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;margin-bottom:30px}
+.tile{aspect-ratio:1;border:1.5px solid var(--line);background:var(--card);border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;color:var(--plum-d);position:relative}
+.tile:hover{background:var(--bg2)}
+.tile b{font-size:13.5px}.tile i{font-style:normal;font-size:11.5px;color:var(--muted)}
+.tile .bd{position:absolute;top:6px;right:6px;background:var(--teal);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:1px 6px}
+.box,.seller,.summary{background:var(--card);border-radius:16px;border:1px solid var(--line);box-shadow:0 8px 24px -14px rgba(84,41,74,.25)}
+.seller{padding:20px 24px;margin-bottom:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 24px}
+.lbl{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.val{font-weight:700;font-size:14.5px}
+.summary{padding:22px 24px;margin-bottom:36px;overflow-x:auto}
+.summary h2{font-family:'Fraunces',serif;font-size:19px;margin:0 0 14px;color:var(--plum-d)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 6px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px dashed var(--line);vertical-align:top}
+.summary tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0;background:var(--stripe)}
+.n{text-align:right!important;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lock{color:var(--teal);font-weight:700}
+.tot{margin-top:14px;background:var(--teal-bg);color:var(--teal);border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;font-weight:700}
+.gt{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.gt{grid-template-columns:1fr 1fr}}
+.gt div{border-radius:10px;padding:12px 14px;background:var(--stripe);border:1px solid var(--line)}
+.gt .val{font-size:17px;color:var(--plum-d)}
+a.cl{color:var(--plum-d);text-decoration:none;font-weight:700;border-bottom:1.5px dotted var(--plum);cursor:pointer}
+.cards{display:flex;flex-direction:column;gap:28px}
+.ticket{background:var(--card);border-radius:18px;box-shadow:0 14px 30px -16px rgba(84,41,74,.3);border:1px solid var(--line);overflow:hidden}
+.ticket.hl{animation:p 1.4s}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(110,59,92,.55)}100%{box-shadow:0 0 0 14px rgba(110,59,92,0)}}
+.th{background:linear-gradient(135deg,var(--plum),var(--plum-d));color:#fff;padding:20px 26px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+.th h3{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0}
+.th span{font-size:12.5px;opacity:.85}
+.tbd{padding:20px 26px 24px;overflow-x:auto}
+.row{display:flex;justify-content:space-between;padding:7px 6px;font-size:14px}
+.row.h{background:var(--teal-bg);border-radius:10px;color:var(--teal);font-weight:700;margin-top:8px}
+.act{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.act button{flex:1 1 200px;border:0;border-radius:10px;padding:12px 14px;font:700 13.5px 'Karla',sans-serif;cursor:pointer;color:#fff;background:var(--plum)}
+.act button.ok{background:var(--teal)}
+.act small{display:block;font-weight:500;font-size:11px;opacity:.85;margin-top:2px}
+.lt{overflow-x:auto}
+.lt thead th{color:#fff;background:linear-gradient(135deg,var(--plum),var(--plum-d));padding:12px 10px}
+.lt td{padding:10px}
+.lt tbody tr:nth-child(even){background:var(--stripe)}
+.lt tfoot td{font-weight:700;border-top:2px solid var(--line);background:var(--stripe)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:50px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eyebrow">Loja de Roupa &amp; Acessórios Novos e de Segunda Mão</div>
+<h1>Pedidos de Clientas<br>Sexta-feira 18 Dezembro 2026</h1>
+<p>Pedidos recolhidos durante o DIRETO — prontos a copiar e enviar por Messenger</p>
+</header>
+<div class="tg">
+<button id="bc" class="tb active">🧾 Contas por clienta</button>
+<button id="bl" class="tb">📦 Lista por artigo</button>
+<button id="bu" class="tb">🚫 Não vendidos</button>
+</div>
+<div id="vc">
+<h2 class="t">Clientas</h2>
+<div class="grid" id="grid"></div>
+<div class="seller">
+<div><span class="lbl">Vendedora</span><span class="val">Ana Karina Marques</span></div>
+<div><span class="lbl">Titular da conta</span><span class="val">Leonor Dias</span></div>
+<div><span class="lbl">IBAN — Banco CTT</span><span class="val">PT50 0193 0000 1051 6586 2107 7</span></div>
+<div><span class="lbl">MB WAY</span><span class="val">+351 967 401 340</span></div>
+</div>
+<div class="summary">
+<h2>Resumo geral</h2>
+<table><thead><tr><th>Cliente</th><th class="n">Nº artigos</th><th class="n">Total sem comissão</th><th class="n">Total se confirmar</th><th class="n">Comissão 🔒</th></tr></thead><tbody id="sb"></tbody><tfoot id="sf"></tfoot></table>
+<div class="gt" id="gt"></div>
+<div class="tot" id="tot"></div>
+</div>
+<div class="cards" id="cards"></div>
+</div>
+<div id="vl" style="display:none">
+<div class="sort">
+<button id="sn" class="tb active">🔢 Ordenar por nº de artigo</button>
+<button id="sc" class="tb">🔤 Ordenar por clienta (A-Z)</button>
+</div>
+<div class="box lt"><table><thead id="lh"></thead><tbody id="lb"></tbody><tfoot id="lf"></tfoot></table></div>
+</div>
+<div id="vu" style="display:none">
+<h2 class="t">Artigos sem pedidos</h2>
+<div class="box lt"><table><thead><tr><th>Nº</th><th>Artigo</th><th class="n">Preço com comissão</th></tr></thead><tbody id="ub"></tbody><tfoot id="uf"></tfoot></table></div>
+</div>
+<footer>Comissão visível apenas nesta página — nunca incluída no texto copiado para as clientas.</footer>
+</div>
+<script>
+// ===== CONFIGURAÇÃO (alterar aqui os valores) =====
+const CONFIG={
+ seller:{nome:"Ana Karina Marques",titular:"Leonor Dias",iban:"PT50 0193 0000 1051 6586 2107 7",mbway:"+351 967 401 340"},
+ portes:[5.40,8.93],
+ aviso:"Aviso: caso o pagamento não seja efetuado no prazo de 48 horas, será aplicado um custo adicional de 2€/dia."
+};
+const SELLER=CONFIG.seller;
+// Nomes dos artigos (nº: nome). Os que faltarem aparecem como "Artigo N".
+const NOMES={
+30:'Pijama K-POP branco e azul com ursinho Netflix',31:'Pijama Cosy Club rosa e azul com cachorros',32:'Pijama New York Primark',33:'Pijama K-Pop Demon Hunters rosa e lilás',34:'Pijama K-Pop Demon Hunters rosa',35:'Pijama Grinch vermelho Rule Breaker',36:'Pijama Hello Kitty and Friends Cinnamoroll',37:'Pijama Batman homem',38:'Bolsa de cosmética rosa com pega',39:'Consola Retro Gamer verde',40:'Consola Retro Gamer azul',41:'Slime Ball Machine',42:'Candeeiro projetor Hapjo',43:'Lollipops árvore de Natal',44:'Lollipops Pai Natal',45:'Velas de chá Candra Velvet Amber',46:'Bloco de atividades Gabby\'s Dollhouse',47:'Máquina de gomas Space Explorer vermelho',48:'Máquina de gomas Space Explorer azul',49:'Lanterna projetora Hello Kitty',50:'Perfume Alune Whispering Clouds',51:'Champô rosa',52:'Queimador de incenso Deluxa casinha de Natal',53:'Bengalas de açúcar de Natal',54:'Canetas de gel apagáveis K-Pop Demon Hunters (x3)',55:'Bálsamos labiais Pepsi',56:'Bolas saltitantes Bouncing Balls',57:'Ovo mágico Axolotl Egg',58:'Base Glow Foundation Max & More',59:'Figuras Lock Stars Hasbro boneco rosa choque',60:'Figuras Lock Stars Hasbro boneco laranja',61:'Figuras Lock Stars Hasbro boneco turquesa',62:'Figuras Lock Stars Hasbro boneco rosa',63:'Figuras Lock Stars Hasbro boneco castanho',64:'Figuras Lock Stars Hasbro boneco verde',65:'Figuras Lock Stars Hasbro boneco azul',66:'Sérum facial Face Serum',67:'Colorama Vaiana',68:'Colorama Stitch',69:'Colorama O Rei Leão (crias)',70:'Colorama O Rei Leão (Mufasa)',71:'Colorama Disney O Livro da Selva',72:'Livro de colorir Glam Girls',73:'Livro de colorir Mermaid Wonders (sereias)',74:'Livro de colorir Cosy Christmas meninos fofinhos neve',75:'Livro de colorir kawaii leão',76:'Livro de colorir princesas',77:'Livro de colorir unicórnio com autocolantes',78:'Set de autocolantes e colorir Stitch Disney',79:'Lancheira K-Pop Demon Hunters rosa',80:'Escova desembaraçadora castanho',81:'Escova desembaraçadora preto',82:'Set de cuidados corporais Body Care Set Christmas',83:'Caixa dourada SPA Advent Calendar',84:'Robes Garfield pretos',85:'Pijama Betty Boop',86:'Comedouros para animais',87:'Pijama árvores, tratores, casas, ovelhas',88:'Pijama quadrados vermelhos e azuis',89:'Ambientador 6 pausinhos verde',90:'Ambientador 6 pausinhos vermelho e rosa',91:'Ambientador 6 pausinhos creme e rosa',92:'Ambientador 6 pausinhos bege e vermelho',93:'Eyeshadow pen Halo',94:'Eyeshadow pen Luna',95:'Pijama Brunch Club',96:'Colouring book ouriço',97:'Colouring book girafa',98:'Colouring book meninas chuva',99:'Colouring book meninos moto táxi'
+};
+// Preços por artigo: nº: [preço loja, comissão]. Artigo pessoal (valor único): [0, valor]
+const P={30:[6,2],31:[5,2],32:[6,2],33:[6,2],34:[5,2],35:[5,2],36:[4,2],37:[7.95,2],38:[2.99,2],39:[7.95,2],40:[7.95,2],41:[1.49,1],42:[2.70,2],43:[1.29,2],44:[1.29,1],45:[1.29,1],46:[2,1.5],47:[2.79,2],48:[2.79,2],49:[2.99,2],50:[2.99,2],51:[1.29,1],52:[4.99,2],53:[0.89,0.89],54:[1.59,1],55:[2.59,2],56:[1.29,1],57:[0.92,0.92],58:[1.99,1],59:[1.29,1],60:[1.29,1],66:[1.49,1],67:[0.99,0.99],68:[0.99,0.99],69:[0.99,0.99],70:[0.99,0.99],71:[0.99,0.99],72:[0.64,0.64],73:[0.64,0.64],74:[0.99,0.99],75:[0.79,0.79],76:[0.79,0.79],77:[0.64,0.64],78:[2.99,2],79:[3,2],80:[1.19,1],81:[1.19,1],82:[3.99,2],84:[10,2],85:[17,2],86:[1.99,2],87:[4,2],88:[4,2],89:[1.99,1],90:[1.99,1],91:[1.99,1],92:[1.99,1],93:[1.39,1],94:[1.39,1],95:[5,2],96:[0.99,0.99],97:[0.99,0.99],98:[0.99,0.99],99:[0.99,0.99]};
+// Pedidos: [clienta, artigo | [artigo, unidades, nota], ...]
+const O=[
+['Carla Resendes',[30,1,'9/10'],38],
+['Marina Silva',[31,1,'5/6'],42,[57,1,'roxo + rosa']],
+['Josefina Couto',[32,1,'9/10'],38,66,67,68,69,72,73,81,92,94,96],
+['Neuza Gomes',[32,1,'8/9'],[34,1,'9/10'],[58,1,'medium'],66,71],
+['Telma Cordeiro',[34,1,'7/8'],[41,2],66,[84,1,'S/M']],
+['Maria Figueiredo',35,[55,2]],
+['Emily Sousa',[36,2,'7/8 e 11/12'],49,51,[87,1,'2/3'],[88,1,'2/3'],[95,1,'11-12']],
+['Dina Tavares Coelho',[37,1,'M'],38,41,42,[48,2]],
+['Ana Raposo',[37,1,'L'],[37,1,'XL']],
+['Sara João Pacheco',[41,3],42,43,44],
+['Diana Simões',41,53,96],
+['Catarina Rego',41,42,[57,1,'azul']],
+['Marlene Bessa',41,42,50,66,78,[84,1,'L/XL'],93,94],
+['Madalena Goyanes',41,42,46],
+['Daniela Furtado',42],
+['Catarina Resendes',56],
+['Natércia Claudino',[58,1,'light'],66,80,82],
+['Andreia Oliveira',[58,1,'medium'],[68,2],90,91,92,93,94],
+['Amaral Sandra',[85,1,'S/M'],[88,1,'3/4'],89,90,92],
+['Maria Sacramento',[93,2],94]
+];
+const orders=[];
+O.forEach(([client,...its])=>its.forEach(it=>{
+ const [num,qty=1,nota='']=Array.isArray(it)?it:[it];
+ const [base,comm]=P[num]||[0,0];
+ const nome=(NOMES[num]||'Artigo '+num)+(nota?' ('+nota+')':'')+(P[num]?'':' (preço por definir)');
+ orders.push({num,nome,base,comm,qty,client,preco:base+comm,tot:(base+comm)*qty,btot:base*qty,ctot:comm*qty});
+}));
+const fmt=n=>n.toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+'€';
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+const $=id=>document.getElementById(id);
+const sum=(a,f)=>a.reduce((s,o)=>s+f(o),0);
+const by={};orders.forEach(o=>(by[o.client]=by[o.client]||[]).push(o));
+const names=Object.keys(by).sort((a,b)=>a.localeCompare(b,'pt'));
+
+function show(v){['c','l','u'].forEach(k=>{$('v'+k).style.display=k===v?'':'none'});$('bc').classList.toggle('active',v==='c');$('bl').classList.toggle('active',v==='l');$('bu').classList.toggle('active',v==='u')}
+$('bc').onclick=()=>show('c');$('bl').onclick=()=>show('l');$('bu').onclick=()=>show('u');
+function go(s){show('c');const t=$('ticket-'+s);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('hl');void t.offsetWidth;t.classList.add('hl')}}
+function bind(){document.querySelectorAll('.cl').forEach(l=>l.onclick=e=>{e.preventDefault();go(l.dataset.s)})}
+
+const sold=new Set(orders.map(o=>o.num));
+const unsold=Object.keys(NOMES).map(Number).filter(n=>!sold.has(n)).map(n=>({num:n,nome:NOMES[n],pend:!P[n],preco:P[n]?P[n][0]+P[n][1]:0}));
+$('ub').innerHTML=unsold.map(u=>`<tr><td>${u.num}</td><td>${u.nome}</td><td class="n">${u.pend?'por definir':fmt(u.preco)}</td></tr>`).join('');
+$('uf').innerHTML=`<tr><td colspan="2">Total não vendido (${unsold.length} artigos)</td><td class="n">${fmt(sum(unsold,u=>u.preco))}</td></tr>`;
+const refs=new Set(orders.map(o=>o.num)).size;
+const unids=sum(orders,o=>o.qty);
+$('tot').innerHTML=`<span>🔒 Total de comissões (se tudo for confirmado)</span><span>${fmt(sum(orders,o=>o.ctot))}</span>`;
+$('gt').innerHTML=`<div><span class="lbl">Clientas</span><span class="val">${names.length}</span></div><div><span class="lbl">Referências vendidas</span><span class="val">${refs}</span></div><div><span class="lbl">Unidades totais</span><span class="val">${unids}</span></div><div><span class="lbl">Soma dos artigos sem comissão</span><span class="val">${fmt(sum(orders,o=>o.btot))}</span></div><div><span class="lbl">Soma dos artigos com comissão</span><span class="val">${fmt(sum(orders,o=>o.tot))}</span></div>`;
+$('sf').innerHTML=`<tr><td>Total geral (${names.length} clientas)</td><td class="n">${unids}</td><td class="n">${fmt(sum(orders,o=>o.btot))}</td><td class="n">${fmt(sum(orders,o=>o.tot))}</td><td class="n lock">${fmt(sum(orders,o=>o.ctot))}</td></tr>`;
+
+names.forEach(name=>{
+const its=by[name].sort((a,b)=>a.num-b.num),s=slug(name),tp=sum(its,i=>i.tot),tc=sum(its,i=>i.ctot),tq=sum(its,i=>i.qty);
+const [f,...r]=name.split(' ');
+const tile=document.createElement('div');tile.className='tile';
+tile.innerHTML=`<span class="bd">${tq}</span><b>${f}</b><i>${r.join(' ')}</i>`;tile.onclick=()=>go(s);$('grid').appendChild(tile);
+const tr=document.createElement('tr');
+tr.innerHTML=`<td><a href="#" class="cl" data-s="${s}">${name}</a></td><td class="n">${tq}</td><td class="n">${fmt(tp-tc)}</td><td class="n">${fmt(tp)}</td><td class="n lock">${fmt(tc)}</td>`;$('sb').appendChild(tr);
+const t=document.createElement('div');t.id='ticket-'+s;t.className='ticket';
+t.innerHTML=`<div class="th"><h3>${name}</h3><span>${tq} artigo${tq>1?'s':''} pedido${tq>1?'s':''}</span></div>
+<div class="tbd"><table><thead><tr><th>Nº</th><th>Artigo</th><th class="n">Un.</th><th class="n">Preço/un.</th><th class="n">Total</th></tr></thead><tbody>${its.map(i=>`<tr><td>${i.num}</td><td>${i.nome}</td><td class="n">${i.qty}</td><td class="n">${fmt(i.preco)}</td><td class="n">${fmt(i.tot)}</td></tr>`).join('')}</tbody></table>
+<div style="margin-top:14px">
+<div class="row"><span>Subtotal artigos</span><span>${fmt(tp)}</span></div>
+${CONFIG.portes.map(p=>`<div class="row"><span>Total com portes ${fmt(p)}</span><span>${fmt(tp+p)}</span></div>`).join('')}
+<div class="row h"><span>🔒 Só para mim — comissão</span><span>${fmt(tc)}</span></div></div>
+<div class="act">${CONFIG.portes.map(p=>`<button data-p="${p}">Copiar mensagem<small>Portes ${fmt(p)}</small></button>`).join('')}</div></div>`;
+$('cards').appendChild(t);
+t.querySelectorAll('.act button').forEach(b=>b.onclick=()=>{
+const p=parseFloat(b.dataset.p);
+const linhas=its.map(i=>`• ${i.num} — ${i.nome} — ${i.qty>1?i.qty+' un. × '+fmt(i.preco)+' = '+fmt(i.tot):fmt(i.tot)}`).join('\n');
+const txt=`Olá ${name}! 💕
+
+Aqui está o resumo do seu pedido:
+
+${linhas}
+
+Subtotal: ${fmt(tp)}
+Portes: ${fmt(p)}
+Total a pagar: ${fmt(tp+p)}
+
+Dados para pagamento:
+Vendedora: ${SELLER.nome}
+Titular da conta: ${SELLER.titular}
+IBAN (Banco CTT): ${SELLER.iban}
+MB WAY: ${SELLER.mbway}
+
+Muito obrigada pelo seu interesse! 🌸
+
+${CONFIG.aviso}`;
+navigator.clipboard.writeText(txt).then(()=>{const o=b.innerHTML;b.classList.add('ok');b.innerHTML='Copiado! ✓<small>Pronto para o Messenger</small>';setTimeout(()=>{b.classList.remove('ok');b.innerHTML=o},1800)})});
+});
+
+function lista(mode){
+const L=orders.map(o=>({...o}));
+const cell=c=>`<a href="#" class="cl" data-s="${slug(c)}">${c}</a>`;
+const nums=o=>`<td class="n">${o.qty}</td><td class="n">${fmt(o.btot)}</td><td class="n">${fmt(o.ctot)}</td><td class="n">${fmt(o.tot)}</td>`;
+const tail='<th class="n">Un.</th><th class="n">Preço do artigo</th><th class="n">Comissão</th><th class="n">Total</th>';
+if(mode==='c'){L.sort((a,b)=>a.client.localeCompare(b.client,'pt')||a.num-b.num);
+$('lh').innerHTML='<tr><th>Cliente</th><th>Nº</th><th>Artigo</th>'+tail+'</tr>';
+$('lb').innerHTML=L.map(o=>`<tr><td><b>${cell(o.client)}</b></td><td>${o.num}</td><td>${o.nome}</td>${nums(o)}</tr>`).join('');
+}else{L.sort((a,b)=>a.num-b.num);
+$('lh').innerHTML='<tr><th>Nº</th><th>Artigo</th><th>Cliente</th>'+tail+'</tr>';
+$('lb').innerHTML=L.map(o=>`<tr><td>${o.num}</td><td>${o.nome}</td><td><b>${cell(o.client)}</b></td>${nums(o)}</tr>`).join('');}
+$('lf').innerHTML=`<tr><td colspan="3">Total geral</td><td class="n">${sum(L,o=>o.qty)}</td><td class="n">${fmt(sum(L,o=>o.btot))}</td><td class="n">${fmt(sum(L,o=>o.ctot))}</td><td class="n">${fmt(sum(L,o=>o.tot))}</td></tr>`;
+bind();}
+lista('n');
+$('sn').onclick=()=>{lista('n');$('sn').classList.add('active');$('sc').classList.remove('active')};
+$('sc').onclick=()=>{lista('c');$('sc').classList.add('active');$('sn').classList.remove('active')};
+bind();
+</script>
+</body>
+</html>
